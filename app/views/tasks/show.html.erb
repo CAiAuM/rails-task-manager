@@ -1,0 +1,14 @@
+<div class="mb-3 d-flex justify-content-between gap-5">
+  <h2><%= @task.title %></h2>
+  <%= link_to "<button class ='btn btn-secondary'><i class='fa-solid fa-pen-to-square'></i> Edit</button>".html_safe, edit_task_path(@task) %>
+</div>
+<p class="alert alert-secondary"><%= @task.details %></p>
+<p>
+  <% if @task.completed %>
+    <i class="fa-regular fa-square-check"></i> <em>This task is completed</em>
+  <% else %>
+    <i class="fa-regular fa-square"></i> <em>This task isn't completed yet</em>
+  <% end %>
+</p>
+
+<%= link_to "<i class='fa-solid fa-arrow-rotate-left'></i>Back".html_safe, root_path %> |
